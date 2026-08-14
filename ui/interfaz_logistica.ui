@@ -1,0 +1,490 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>980</width>
+    <height>700</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Sistema de Control Logístico y Rutas de Distribución</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <item>
+     <widget class="QTabWidget" name="tabWidget">
+      <property name="currentIndex">
+       <number>0</number>
+      </property>
+      
+      <!-- TAB 1: MENÚ PRINCIPAL CENTRADO CON LOGO MÁS GRANDE -->
+      <widget class="QWidget" name="tabMenu">
+       <attribute name="title">
+        <string>🏠 Menú Principal</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayout_MenuMain">
+        
+        <!-- ESPACIADOR SUPERIOR PARA CENTRAR VERTICALMENTE -->
+        <item>
+         <spacer name="spacerTop">
+          <property name="orientation">
+           <enum>Qt::Vertical</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>40</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+
+        <!-- SECCIÓN HEADER (CENTRADO HORIZONTALMENTE) -->
+        <item>
+         <layout class="QHBoxLayout" name="headerWrapper">
+          <item>
+           <spacer name="spacerHeaderLeft">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="headerLayout">
+            <property name="spacing">
+             <number>25</number>
+            </property>
+            <item>
+             <!-- WIDGET DEL LOGO (AMPLIADO A 200x200) -->
+             <widget class="QLabel" name="lblLogo">
+              <property name="minimumSize">
+               <size>
+                <width>200</width>
+                <height>200</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>200</width>
+                <height>200</height>
+               </size>
+              </property>
+              <property name="styleSheet">
+               <string>border: none; background-color: transparent;</string>
+              </property>
+              <property name="text">
+               <string/>
+              </property>
+              <property name="alignment">
+               <set>Qt::AlignCenter</set>
+              </property>
+              <property name="scaledContents">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <layout class="QVBoxLayout" name="titleTextLayout">
+              <property name="alignment">
+               <set>Qt::AlignVCenter</set>
+              </property>
+              <item>
+               <widget class="QLabel" name="lblMenuTitle">
+                <property name="styleSheet">
+                 <string>font-size: 24pt; font-weight: bold; color: #1e2b37;</string>
+                </property>
+                <property name="text">
+                 <string>Sistema de Control Logístico</string>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="lblMenuSubtitle">
+                <property name="styleSheet">
+                 <string>font-size: 13pt; color: #5a6578;</string>
+                </property>
+                <property name="text">
+                 <string>Gestión integral de inventario, manga de embarque y red de rutas de distribución.</string>
+                </property>
+                <property name="wordWrap">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <spacer name="spacerHeaderRight">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+
+        <item>
+         <layout class="QHBoxLayout" name="lineWrapper">
+          <item>
+           <spacer name="spL1"><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer>
+          </item>
+          <item>
+           <widget class="Line" name="lineHeader">
+            <property name="minimumSize">
+             <size>
+              <width>750</width>
+              <height>0</height>
+             </size>
+            </property>
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="spL2"><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer>
+          </item>
+         </layout>
+        </item>
+
+        <!-- TARJETAS DE NAVEGACIÓN (CENTRADO) -->
+        <item>
+         <layout class="QHBoxLayout" name="cardsWrapper">
+          <item>
+           <spacer name="spacerCardsLeft"><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="layoutCards">
+            <property name="spacing">
+             <number>15</number>
+            </property>
+            <item>
+             <widget class="QGroupBox" name="cardInventario">
+              <property name="minimumSize">
+               <size>
+                <width>250</width>
+                <height>0</height>
+               </size>
+              </property>
+              <property name="styleSheet">
+               <string>QGroupBox { font-weight: bold; border: 1px solid #3498db; border-radius: 8px; margin-top: 10px; font-size: 11pt; padding: 10px; } QGroupBox::title { subcontrol-origin: margin; left: 10px; padding: 0 5px; color: #2980b9; }</string>
+              </property>
+              <property name="title">
+               <string>📑 Inventario (Lista Enlazada)</string>
+              </property>
+              <layout class="QVBoxLayout" name="v1">
+               <item>
+                <widget class="QLabel" name="l1">
+                 <property name="text">
+                  <string>Registro, búsqueda y control de paquetes almacenados dinámicamente en bodega.</string>
+                 </property>
+                 <property name="wordWrap">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QPushButton" name="btnIrInventario">
+                 <property name="styleSheet">
+                  <string>background-color: #3498db; color: white; font-weight: bold; padding: 8px; border-radius: 4px;</string>
+                 </property>
+                 <property name="text">
+                  <string>Ingresar a Inventario ➔</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="QGroupBox" name="cardDespacho">
+              <property name="minimumSize">
+               <size>
+                <width>250</width>
+                <height>0</height>
+               </size>
+              </property>
+              <property name="styleSheet">
+               <string>QGroupBox { font-weight: bold; border: 1px solid #2ecc71; border-radius: 8px; margin-top: 10px; font-size: 11pt; padding: 10px; } QGroupBox::title { subcontrol-origin: margin; left: 10px; padding: 0 5px; color: #27ae60; }</string>
+              </property>
+              <property name="title">
+               <string>📦 Manga (Cola FIFO)</string>
+              </property>
+              <layout class="QVBoxLayout" name="v2">
+               <item>
+                <widget class="QLabel" name="l2">
+                 <property name="text">
+                  <string>Administración de la fila de salidas para carga de vehículos por orden de llegada.</string>
+                 </property>
+                 <property name="wordWrap">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QPushButton" name="btnIrDespacho">
+                 <property name="styleSheet">
+                  <string>background-color: #2ecc71; color: white; font-weight: bold; padding: 8px; border-radius: 4px;</string>
+                 </property>
+                 <property name="text">
+                  <string>Ingresar a Despacho ➔</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="QGroupBox" name="cardRutas">
+              <property name="minimumSize">
+               <size>
+                <width>250</width>
+                <height>0</height>
+               </size>
+              </property>
+              <property name="styleSheet">
+               <string>QGroupBox { font-weight: bold; border: 1px solid #e67e22; border-radius: 8px; margin-top: 10px; font-size: 11pt; padding: 10px; } QGroupBox::title { subcontrol-origin: margin; left: 10px; padding: 0 5px; color: #d35400; }</string>
+              </property>
+              <property name="title">
+               <string>🗺️ Red de Rutas (Grafo)</string>
+              </property>
+              <layout class="QVBoxLayout" name="v3">
+               <item>
+                <widget class="QLabel" name="l3">
+                 <property name="text">
+                  <string>Modelado de ciudades y carreteras bidireccionales con renderizado visual interactivo.</string>
+                 </property>
+                 <property name="wordWrap">
+                  <bool>true</bool>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QPushButton" name="btnIrRutas">
+                 <property name="styleSheet">
+                  <string>background-color: #e67e22; color: white; font-weight: bold; padding: 8px; border-radius: 4px;</string>
+                 </property>
+                 <property name="text">
+                  <string>Ingresar a Rutas ➔</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <spacer name="spacerCardsRight"><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer>
+          </item>
+         </layout>
+        </item>
+
+        <!-- BARRA DE ESTADO GLOBAL (CENTRADA) -->
+        <item>
+         <layout class="QHBoxLayout" name="statusWrapper">
+          <item><spacer name="s1"><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+          <item>
+           <widget class="QLabel" name="lblGlobalStatus">
+            <property name="minimumSize">
+             <size>
+              <width>750</width>
+              <height>0</height>
+             </size>
+            </property>
+            <property name="styleSheet">
+             <string>font-size: 11pt; font-weight: bold; background-color: #ecf0f1; padding: 12px; border-radius: 6px; color: #2c3e50;</string>
+            </property>
+            <property name="text">
+             <string>Estado Global: Paquetes en Bodega: 0 | En Cola: 0 | Ciudades en Red: 0</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignCenter</set>
+            </property>
+           </widget>
+          </item>
+          <item><spacer name="s2"><property name="orientation"><enum>Qt::Horizontal</enum></property></spacer></item>
+         </layout>
+        </item>
+
+        <!-- ESPACIADOR INFERIOR PARA CENTRAR VERTICALMENTE -->
+        <item>
+         <spacer name="spacerBottom">
+          <property name="orientation">
+           <enum>Qt::Vertical</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>40</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+
+       </layout>
+      </widget>
+
+      <!-- TAB 2: INVENTARIO -->
+      <widget class="QWidget" name="tabInventario">
+       <attribute name="title">
+        <string>📑 Inventario</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayout_Inv">
+        <item>
+         <widget class="QGroupBox" name="gbNuevoPaquete">
+          <property name="title">
+           <string>Registrar / Buscar Paquete (Lista Enlazada)</string>
+          </property>
+          <layout class="QGridLayout" name="gridLayout_Inv">
+           <item row="0" column="0"><widget class="QLabel" name="lbl1"><property name="text"><string>ID Paquete:</string></property></widget></item>
+           <item row="0" column="1"><widget class="QLineEdit" name="txtIDPaquete"/></item>
+           <item row="0" column="2"><widget class="QLabel" name="lbl2"><property name="text"><string>Destinatario:</string></property></widget></item>
+           <item row="0" column="3"><widget class="QLineEdit" name="txtDestinatario"/></item>
+           <item row="1" column="0"><widget class="QLabel" name="lbl3"><property name="text"><string>Peso (kg):</string></property></widget></item>
+           <item row="1" column="1"><widget class="QLineEdit" name="txtPeso"/></item>
+           <item row="1" column="2"><widget class="QLabel" name="lbl4"><property name="text"><string>Ciudad Destino:</string></property></widget></item>
+           <item row="1" column="3"><widget class="QComboBox" name="cmbCiudadDestino"/></item>
+           <item row="2" column="0" colspan="4">
+            <layout class="QHBoxLayout" name="layBotonesInv">
+             <item><widget class="QPushButton" name="btnGuardarPaquete"><property name="text"><string>➕ Guardar Paquete</string></property></widget></item>
+             <item><widget class="QPushButton" name="btnBuscarPaquete"><property name="text"><string>🔍 Buscar por ID</string></property></widget></item>
+             <item><widget class="QPushButton" name="btnEliminarPaquete"><property name="text"><string>🗑️ Eliminar de Bodega</string></property></widget></item>
+            </layout>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="tblInventario">
+          <column><property name="text"><string>ID Paquete</string></property></column>
+          <column><property name="text"><string>Destinatario</string></property></column>
+          <column><property name="text"><string>Peso (kg)</string></property></column>
+          <column><property name="text"><string>Ciudad Destino</string></property></column>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="btnTransferirACola">
+          <property name="styleSheet"><string>background-color: #2ecc71; color: white; font-weight: bold; padding: 8px;</string></property>
+          <property name="text"><string>📤 Transferir Paquete Seleccionado a la Manga de Embarque (Cola)</string></property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+
+      <!-- TAB 3: DESPACHO -->
+      <widget class="QWidget" name="tabDespacho">
+       <attribute name="title">
+        <string>📦 Manga de Embarque</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayout_Desp">
+        <item>
+         <layout class="QHBoxLayout" name="layOpsCola">
+          <item><widget class="QPushButton" name="btnDespachar"><property name="styleSheet"><string>background-color: #e74c3c; color: white; font-weight: bold; padding: 10px;</string></property><property name="text"><string>🚚 Despachar Siguiente (Dequeue)</string></property></widget></item>
+          <item><widget class="QPushButton" name="btnVerFrente"><property name="text"><string>👁️ Inspeccionar Frente (Peek/Front)</string></property></widget></item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="gbFront">
+          <property name="title"><string>Paquete al Frente de la Fila (Próximo a Salir)</string></property>
+          <layout class="QVBoxLayout" name="vFront">
+           <item><widget class="QLabel" name="lblFrontInfo"><property name="styleSheet"><string>font-size: 11pt; color: #2980b9; font-weight: bold;</string></property><property name="text"><string>La cola está vacía.</string></property></widget></item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="tblCola">
+          <column><property name="text"><string>Posición</string></property></column>
+          <column><property name="text"><string>ID Paquete</string></property></column>
+          <column><property name="text"><string>Destinatario</string></property></column>
+          <column><property name="text"><string>Peso (kg)</string></property></column>
+          <column><property name="text"><string>Ciudad Destino</string></property></column>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+
+      <!-- TAB 4: RED DE RUTAS -->
+      <widget class="QWidget" name="tabRutas">
+       <attribute name="title">
+        <string>🗺️ Red de Rutas</string>
+       </attribute>
+       <layout class="QHBoxLayout" name="horizontalLayout_Rutas">
+        <item>
+         <widget class="QFrame" name="frameControles">
+          <property name="maximumSize"><size><width>280</width><height>16777215</height></size></property>
+          <layout class="QVBoxLayout" name="vRutasControles">
+           <item>
+            <widget class="QGroupBox" name="gbVert">
+             <property name="title"><string>Ciudades (Vértices)</string></property>
+             <layout class="QVBoxLayout" name="vv">
+              <item><widget class="QLineEdit" name="txtNuevaCiudad"><property name="placeholderText"><string>Nombre Ciudad...</string></property></widget></item>
+              <item><widget class="QPushButton" name="btnAgregarCiudad"><property name="text"><string>➕ Agregar Ciudad</string></property></widget></item>
+              <item><widget class="QComboBox" name="cmbEliminarCiudad"/></item>
+              <item><widget class="QPushButton" name="btnEliminarCiudad"><property name="text"><string>🗑️ Eliminar Ciudad</string></property></widget></item>
+             </layout>
+            </widget>
+           </item>
+           <item>
+            <widget class="QGroupBox" name="gbArcos">
+             <property name="title"><string>Carreteras (Arcos)</string></property>
+             <layout class="QVBoxLayout" name="va">
+              <item><widget class="QComboBox" name="cmbOrigen"/></item>
+              <item><widget class="QComboBox" name="cmbDestino"/></item>
+              <item><widget class="QPushButton" name="btnConectar"><property name="text"><string>🔗 Conectar Ciudades</string></property></widget></item>
+              <item><widget class="QPushButton" name="btnEliminarRuta"><property name="text"><string>✂️ Eliminar Carretera</string></property></widget></item>
+             </layout>
+            </widget>
+           </item>
+           <item><widget class="QPushButton" name="btnLimpiarGrafo"><property name="text"><string>🧹 Limpiar Toda la Red</string></property></widget></item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QTabWidget" name="tabRepresentaciones">
+          <widget class="QWidget" name="subTabGrafico">
+           <attribute name="title"><string>🎨 Mapa Interactivo</string></attribute>
+           <layout class="QVBoxLayout" name="vSubG">
+            <item><widget class="QGraphicsView" name="graphicsView"/></item>
+           </layout>
+          </widget>
+          <widget class="QWidget" name="subTabMatriz">
+           <attribute name="title"><string>🔢 Matriz Adyacencia</string></attribute>
+           <layout class="QVBoxLayout" name="vSubM">
+            <item><widget class="QTableWidget" name="tblMatriz"/></item>
+           </layout>
+          </widget>
+          <widget class="QWidget" name="subTabListaAdy">
+           <attribute name="title"><string>📋 Lista Adyacencia</string></attribute>
+           <layout class="QVBoxLayout" name="vSubL">
+            <item><widget class="QTextEdit" name="txtListaAdyacencia"><property name="readOnly"><bool>true</bool></property></widget></item>
+           </layout>
+          </widget>
+          <widget class="QWidget" name="subTabListaArcos">
+           <attribute name="title"><string>🛣️ Lista de Arcos</string></attribute>
+           <layout class="QVBoxLayout" name="vSubA">
+            <item><widget class="QTableWidget" name="tblArcos">
+             <column><property name="text"><string>Ciudad A</string></property></column>
+             <column><property name="text"><string>Ciudad B</string></property></column>
+            </widget></item>
+           </layout>
+          </widget>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
